@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Pembelian Buku</title>
+</head>
+<body>
+    <script>
+        let harga = 5000;
+        function sistem() {
+            let n = Number(prompt("Masukkan jumlah pembeli: "));
+            let pembeliDiskonKecil = 0;
+            let pembeliDiskonBesar = 0;
+            let pendapatan = 0;
+            if (n <= 0 || isNaN(n)) {
+                alert("Jumlah pembeli tidak valid!");
+                return;
+            }
+            for (let i = 1; i <= n; i++) {
+                let jumlahBeli = Number(prompt(
+                    `Masukkan jumlah buku yang dibeli Pembeli ke-${i}: `
+                ));
+                let hargaAkhir = 0;
+                let sisa = jumlahBeli % 100;
+                if (jumlahBeli < 100) {
+                    hargaAkhir = jumlahBeli * harga;
+                } else if (jumlahBeli <= 200) {
+                    let harga1 = 100 * harga;
+                    let harga2 = (jumlahBeli - 100) * harga;
+                    hargaAkhir = (harga1 * 0.95) + (harga2 * 0.85);
+                    pembeliDiskonKecil++;
+                } else {
+                    hargaAkhir =
+                        (100 * harga * 0.93) +
+                        (100 * harga * 0.83) +
+                        (sisa * harga * 0.73);
+                    pembeliDiskonBesar++;
+                }
+                pendapatan += hargaAkhir;
+                alert(`Pembeli ke-${i}
+                       Jumlah buku: ${jumlahBeli}
+                       Total Harga: Rp${hargaAkhir.toLocaleString("id-ID")}`);
+            }
+            let rata2 = pendapatan / n;
+            alert(`REKAPITULASI PEMBELIAN BUKU
+            Jumlah Pembeli: ${n}
+            Pembeli Diskon Kecil: ${pembeliDiskonKecil}
+            Pembeli Diskon Besar: ${pembeliDiskonBesar}
+            Total Pendapatan: Rp${pendapatan.toLocaleString("id-ID")}
+            Rata-rata Pendapatan: Rp${rata2.toLocaleString("id-ID")}`);
+            }
+
+        sistem();
+    </script>
+
+</body>
+</html>

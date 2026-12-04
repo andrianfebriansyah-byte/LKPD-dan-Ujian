@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // bagian 1
+        // 1. Buatlah algoritma (flowchart) untuk mencari juara kelas dengan ketentuan siswa yang juara memiliki nilai rata2 dari 5 mata Pelajaran totalnya minimal 475, Kehadiran 100% hadir. Jumlah siswa 15 orang dan 5 mata pelajaran nya adalah MTK, INDO, INGG, DPK, dan Agama. Semua komponen yang dijadikan persyaratan harus diinput
+        // jadi gua mau pilih dari 15 orang itu yang terbaik nya
+        
+        // let juara = "";
+        // let nilaiTertinggi = 0;
+
+        // for (let i = 1; i <= 2; i++) {
+        //     let nama = prompt("Masukkan nama siswa ke-" + i);
+
+        //     let MTK = Number(prompt("Masukkan nilai MTK"));
+        //     let INDO = Number(prompt("Masukkan nilai INDO"));
+        //     let ING = Number(prompt("Masukkan nilai Bahasa Inggris"));
+        //     let DPK = Number(prompt("Masukkan nilai DPK"));
+        //     let AGAMA = Number(prompt("Masukkan nilai Agama"));
+        //     let kehadiran = Number(prompt("Masukkan kehadiran (%)"));
+
+        //     let total = MTK + INDO + ING + DPK + AGAMA;
+
+        //     if (total >= 475 && kehadiran === 100) {
+        //         if (total > nilaiTertinggi) {
+        //             nilaiTertinggi = total;
+        //             juara = nama;
+        //             }
+        //         }
+        //     }   
+        //     if (juara !== "") {
+        //     alert(
+        //         "=== HASIL SELEKSI JUARA KELAS ===\n" +
+        //         "Nama: " + juara +
+        //         "\nRata-rata: " + (nilaiTertinggi / 5)
+        //     );
+        // } else {
+        //     alert("Tidak ada siswa yang memenuhi syarat juara kelas.");
+        // }
+
+        // bagian 2
+    // Buatlah algoritma (flowchart) untuk menghitung penghasilan penjualan tiket sebuah Bioskop dengan jenis kelas VIP, Eksekutif, Ekonomi, yang masing2 kelas memiliki 50 tiket. Inputan jumlah tiket yang terjual per kelas menjadi dasar untuk mengetahui banyaknya uang yang masuk. 
+    // Ketentuan yang diberlakukan : 
+    // Jika tiket VIP yang terjual lebih dari sama dengan 35 maka keuntungannya adalah 25%, 
+    // Jika tiket VIP yang terjual lebih besar sama dengan 20 dan lebih kecil dari 35 maka keuntunganya adalah 15%  di bawah 20 keuntungan 5%
+    // Jika Tiket Eksekutif yang terjual lebih dari sama dengan 40 maka keuntungan 20%
+    // Jika Tiket Eksekutif yang terjual lebih dari sama dengan 20 dan lebih kecil dari 40 maka keuntungan 10%, di bawah 20 keuntungan 2%
+    // Untuk Tiket Ekonomi yang terjual keuntungan 7%
+    // Output yang diharapkan adalah : Keuntungan per kelas tiket, keuntungan secara keseluruhan, dan jumlah tiket per kelas serta total tiket dari seluruh kelas
+
+    let hargaVIP = 100000;
+    let hargaEksekutif = 75000;
+    let hargaEkonomi = 50000;
+
+    let tiketVIP = Number(prompt("Masukkan jumlah tiket VIP yang terjual (maks 50):"));
+    let tiketEksekutif = Number(prompt("Masukkan jumlah tiket Eksekutif yang terjual (maks 50):"));
+    let tiketEkonomi = Number(prompt("Masukkan jumlah tiket Ekonomi yang terjual (maks 50):"));
+    if(tiketVIP > 50 || tiketEksekutif > 50 || tiketEkonomi > 50) {
+        alert("Jumlah tiket yang terjual tidak boleh melebihi 50 per kelas.");
+    } else {
+        let totalTiket = tiketVIP + tiketEksekutif + tiketEkonomi;
+
+        let keuntunganVIP = 0;
+        if (tiketVIP >= 35) {
+            keuntunganVIP = tiketVIP * hargaVIP * 0.25;
+        } else if (tiketVIP >= 20) {
+            keuntunganVIP = tiketVIP * hargaVIP * 0.15;
+        } else {
+            keuntunganVIP = tiketVIP * hargaVIP * 0.05;
+        }
+
+        let keuntunganEksekutif = 0;
+        if (tiketEksekutif >= 40) {
+            keuntunganEksekutif = tiketEksekutif * hargaEksekutif * 0.20;
+        } else if (tiketEksekutif >= 20) {
+            keuntunganEksekutif = tiketEksekutif * hargaEksekutif * 0.10;
+        } else {
+            keuntunganEksekutif = tiketEksekutif * hargaEksekutif * 0.02;
+        }
+
+        let keuntunganEkonomi = tiketEkonomi * hargaEkonomi * 0.07;
+
+        let totalKeuntungan = keuntunganVIP + keuntunganEksekutif + keuntunganEkonomi;
+
+        alert(
+            "=== HASIL PENJUALAN TIKET ===\n" +
+            "Keuntungan VIP: Rp " + keuntunganVIP.toLocaleString() + "\n" +
+            "Keuntungan Eksekutif: Rp " + keuntunganEksekutif.toLocaleString() + "\n" +
+            "Keuntungan Ekonomi: Rp " + keuntunganEkonomi.toLocaleString() + "\n" +
+            "Total Keuntungan: Rp " + totalKeuntungan.toLocaleString() + "\n" +
+            "Total Tiket Terjual: " + totalTiket
+        );
+    }
+
+
+    </script>
+</body>
+</html>
